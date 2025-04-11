@@ -671,55 +671,57 @@ CommunityPanel::CommunityPanel(QWidget* parent) : QWidget(parent) {
   // 기타 (Community)
   //toggleLayout->addWidget(horizontal_line());
   //toggleLayout->addWidget(new ParamControl("SccConnectedBus2", "SCC배선이 BUS2에 연결됨", "SCC배선을 개조하여 BUS2에 연결된경우 켭니다.", "../assets/offroad/icon_road.png", this));
-  toggleLayout->addWidget(new ParamControl("OpkrHotspotOnBoot", "Hotspot enable on boot", "", "../assets/offroad/icon_shell.png", this));
-  toggleLayout->addWidget(new CValueControl("EnableAutoEngage", "EnableAutoEngage", "0:Not used,1:Auto Engage/Cruise OFF,2:Auto Engage/Cruise ON", "../assets/offroad/icon_shell.png", 0, 2, 1));
-  toggleLayout->addWidget(new CValueControl("MixRadarInfo", "MixRadarInfo for SCC Rardar", "0:Not used,1:Use", "../assets/offroad/icon_shell.png", 0, 1, 1));
+  toggleLayout->addWidget(new ParamControl("OpkrHotspotOnBoot", "开机自动开启热点", "", "../assets/offroad/icon_shell.png", this));
+  toggleLayout->addWidget(new CValueControl("EnableAutoEngage", "自动接管", "0:不使用,1:自动接管/巡航关闭,2:自动接管/巡航开启", "../assets/offroad/icon_shell.png", 0, 2, 1));
+  toggleLayout->addWidget(new CValueControl("MixRadarInfo", "混合雷达信息用于SCC雷达", "0:不使用,1:使用", "../assets/offroad/icon_shell.png", 0, 1, 1));
 
   toggleLayout->addWidget(horizontal_line());
-  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedCtrl", tr("SpeedCameraControl(2)"), "0:사용안함, 1:APM, 2:APM + 순정네비게이션, 3:NDA", "../assets/offroad/icon_road.png", 0, 3, 1));
-  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedCtrlMode", "SpeedCameraDecelMode(1)", "0:기존방식, 1:APILOT방식", ".. / assets / offroad / icon_road.png", 0, 1, 1));
-  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedCtrlStart", tr("SpeedCameraDecelStart(22s)"), "감속시작시점을 설정합니다. 값이 크면 감속을 카메라에서 멀리 시작", "../assets/offroad/icon_road.png", 10, 50, 1));
-  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedCtrlEnd", tr("SpeedCameraDecelEnd(6s)"), "감속완료시점을 설정합니다.값이 크면 카메라에서 멀리 감속 완료", ".. / assets / offroad / icon_road.png", 3, 20, 1));
-  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedDecelRate", "SpeedCameraDecelRatex0.01m/s^2(80)", "낮으면 멀리서부터 감속함", ".. / assets / offroad / icon_road.png", 10, 200, 10));
-  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedSafetyFactor", "SpeedCameraSafetyFactor(105%)", "", ".. / assets / offroad / icon_road.png", 80, 120, 1));
-  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedBumpDist", "SpeedBumpDistance(10M)", "", ".. / assets / offroad / icon_road.png", 1, 50, 1));
-  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedBumpSpeed", "SpeedBumpSpeed(35Km/h)", "", ".. / assets / offroad / icon_road.png", 10, 100, 5));
-  toggleLayout->addWidget(new CValueControl("LongControlActiveSound", "Notify sound 0:OFF,1:Half, 2:ON", "", "../assets/offroad/icon_road.png", 0, 2, 1));
-  toggleLayout->addWidget(new ParamControl("CustomMapbox", "CustomMapBox입력", "http://IP주소:8082 에 접속하여 mapbox token을 입력하면 자동으로 켜집니다. 끄면, 초기화됩니다.", "../assets/offroad/icon_road.png", this));
-  toggleLayout->addWidget(new ParamControl("KeepEngage", "Keep Enagage mode", "", "../assets/offroad/icon_shell.png", this));
-  toggleLayout->addWidget(new CValueControl("UseLaneLineSpeed", "Auto LaneMode change speed(0)", "0: Always laneless, 으로 하면 안함", "../assets/offroad/icon_road.png", 0, 200, 10));
-  toggleLayout->addWidget(new CValueControl("PathOffset", "PathOffset", "(-)Left, (+)Right", "../assets/offroad/icon_road.png", -200, 200, 1));
-  toggleLayout->addWidget(new CValueControl("HapticFeedbackWhenSpeedCamera", "Haptic handle function", "0:사용안함,1:진동,2:계기판,3:HUD표시", "../assets/offroad/icon_road.png", 0, 3, 1));
-  toggleLayout->addWidget(new CValueControl("MaxAngleFrames", "MaxAngleFrames(89)", "89:기본, 스티어계기판에러시 85~87", "../assets/offroad/icon_road.png", 80, 100, 1));
-  toggleLayout->addWidget(new CValueControl("SoftHoldMode", "SoftHold(1)", "0:Not used,1:Use,2: with SCC(단,사이드가 걸리는 차량이 있음)", "../assets/offroad/icon_road.png", 0, 2, 1));
+  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedCtrl", tr("测速摄像头控制(2)"), "0:不使用, 1:APM, 2:APM+原厂导航, 3:NDA", "../assets/offroad/icon_road.png", 0, 3, 1));
+  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedCtrlMode", "测速摄像头减速模式(1)", "0:传统方式, 1:APILOT方式", ".. / assets / offroad / icon_road.png", 0, 1, 1));
+  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedCtrlStart", tr("测速摄像头减速开始(22秒)"), "设置开始减速的时间点。数值越大，离摄像头越远开始减速", "../assets/offroad/icon_road.png", 10, 50, 1));
+  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedCtrlEnd", tr("测速摄像头减速结束(6秒)"), "设置完成减速的时间点。数值越大，离摄像头越远完成减速", ".. / assets / offroad / icon_road.png", 3, 20, 1));
+  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedDecelRate", "测速摄像头减速率x0.01m/s^2(80)", "数值越低，从越远处开始减速", ".. / assets / offroad / icon_road.png", 10, 200, 10));
+  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedSafetyFactor", "测速摄像头安全系数(105%)", "", ".. / assets / offroad / icon_road.png", 80, 120, 1));
+  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedBumpDist", "减速带距离(10米)", "", ".. / assets / offroad / icon_road.png", 1, 50, 1));
+  toggleLayout->addWidget(new CValueControl("AutoNaviSpeedBumpSpeed", "减速带速度(35公里/小时)", "", ".. / assets / offroad / icon_road.png", 10, 100, 5));
+  toggleLayout->addWidget(new CValueControl("LongControlActiveSound", "通知声音 0:关闭,1:一半, 2:开启", "", "../assets/offroad/icon_road.png", 0, 2, 1));
+  toggleLayout->addWidget(new ParamControl("CustomMapbox", "自定义MapBox", "访问http://IP地址:8082输入mapbox token后将自动开启。关闭时将重置。", "../assets/offroad/icon_road.png", this));
+  toggleLayout->addWidget(new ParamControl("KeepEngage", "保持接管模式", "", "../assets/offroad/icon_shell.png", this));
+  toggleLayout->addWidget(new CValueControl("UseLaneLineSpeed", "自动车道模式切换速度(0)", "0: 始终无车道线模式", "../assets/offroad/icon_road.png", 0, 200, 10));
+  toggleLayout->addWidget(new CValueControl("PathOffset", "路径偏移", "(-)左, (+)右", "../assets/offroad/icon_road.png", -200, 200, 1));
+  toggleLayout->addWidget(new CValueControl("HapticFeedbackWhenSpeedCamera", "触觉反馈功能", "0:不使用,1:振动,2:仪表盘,3:HUD显示", "../assets/offroad/icon_road.png", 0, 3, 1));
+  toggleLayout->addWidget(new CValueControl("MaxAngleFrames", "最大角度帧数(89)", "89:默认值, 转向仪表盘出错时使用85~87", "../assets/offroad/icon_road.png", 80, 100, 1));
+  toggleLayout->addWidget(new CValueControl("SoftHoldMode", "缓停模式(1)", "0:不使用,1:使用,2:使用SCC(注意:可能会影响侧方车辆)", "../assets/offroad/icon_road.png", 0, 2, 1));
+  
   toggleLayout->addWidget(horizontal_line());
-  toggleLayout->addWidget(new CValueControl("ShowHudMode", "DISP:Display Mode", "0:Normal,1:APilot,2:Bottom,3:Top,4:Left,5:Left-Bottom", "../assets/offroad/icon_shell.png", 0, 5, 1));
+  toggleLayout->addWidget(new CValueControl("ShowHudMode", "显示:显示模式", "0:正常,1:APilot,2:底部,3:顶部,4:左侧,5:左下角", "../assets/offroad/icon_shell.png", 0, 5, 1));
+ 
   toggleLayout->addWidget(horizontal_line());
-  toggleLayout->addWidget(new ParamControl("ShowDebugUI", "DISP:Debug Info", "", "../assets/offroad/icon_shell.png", this));
-  toggleLayout->addWidget(new CValueControl("ShowDateTime", "DISP:Time Info", "0:None,1:Time/Date,2:Time,3:Date", "../assets/offroad/icon_shell.png", 0, 3, 1));
-  toggleLayout->addWidget(new CValueControl("ShowSteerRotate", "DISP:Handle rotate", "0:None,1:Rotate", "../assets/offroad/icon_shell.png", 0, 1, 1));
-  toggleLayout->addWidget(new CValueControl("ShowPathEnd", "DISP:Path End", "0:None,1:Display", "../assets/offroad/icon_shell.png", 0, 2, 1));
-  toggleLayout->addWidget(new CValueControl("ShowAccelRpm", "DISP:Accel meter", "0:None,1:Display,1:Accel+RPM", "../assets/offroad/icon_shell.png", 0, 2, 1));
-  toggleLayout->addWidget(new CValueControl("ShowTpms", "DISP:TPMS", "0:None,1:Display", "../assets/offroad/icon_shell.png", 0, 1, 1));
-  toggleLayout->addWidget(new CValueControl("ShowSteerMode", "DISP:Handle Display Mode", "0:Black,1:Color,2:None", "../assets/offroad/icon_shell.png", 0, 2, 1));
-  toggleLayout->addWidget(new CValueControl("ShowDeviceState", "DISP:Device State", "0:None,1:Display", "../assets/offroad/icon_shell.png", 0, 1, 1));
-  toggleLayout->addWidget(new CValueControl("ShowConnInfo", "DISP:NDA connection", "0:NOne,1:Display", "../assets/offroad/icon_shell.png", 0, 1, 1));
-  toggleLayout->addWidget(new CValueControl("ShowLaneInfo", "DISP:Lane Info", "-1:None, 0:Path, 1:Path+Lane, 2: Path+Lane+RoadEdge", "../assets/offroad/icon_shell.png", -1, 2, 1));
-  toggleLayout->addWidget(new CValueControl("ShowBlindSpot", "DISP:BSD Info", "0:None,1:Display", "../assets/offroad/icon_shell.png", 0, 1, 1));
-  toggleLayout->addWidget(new CValueControl("ShowGapInfo", "DISP:GAP Info", "0:None,1:Display", "../assets/offroad/icon_shell.png", -1, 1, 1));
-  toggleLayout->addWidget(new CValueControl("ShowDmInfo", "DISP:DM Info", "0:None,1:Display,-1:Disable(Reboot)", "../assets/offroad/icon_shell.png", -1, 1, 1));
-  toggleLayout->addWidget(new CValueControl("ShowRadarInfo", "DISP:Radar Info", "0:None,1:Display,2:RelPos,3:Stopped Car", "../assets/offroad/icon_shell.png", 0, 3, 1));
-  toggleLayout->addWidget(new CValueControl("ShowPlotMode", "DISP:Debug plot", "", "../assets/offroad/icon_shell.png", 0, 5, 1));
+  toggleLayout->addWidget(new ParamControl("ShowDebugUI", "显示:调试信息", "", "../assets/offroad/icon_shell.png", this));
+  toggleLayout->addWidget(new CValueControl("ShowDateTime", "显示:时间信息", "0:不显示,1:时间和日期,2:仅时间,3:仅日期", "../assets/offroad/icon_shell.png", 0, 3, 1));
+  toggleLayout->addWidget(new CValueControl("ShowSteerRotate", "显示:方向盘旋转", "0:不显示,1:显示旋转", "../assets/offroad/icon_shell.png", 0, 1, 1));
+  toggleLayout->addWidget(new CValueControl("ShowPathEnd", "显示:路径终点", "0:不显示,1:显示", "../assets/offroad/icon_shell.png", 0, 2, 1));
+  toggleLayout->addWidget(new CValueControl("ShowAccelRpm", "显示:加速度表", "0:不显示,1:显示,2:显示加速度+转速", "../assets/offroad/icon_shell.png", 0, 2, 1));
+  toggleLayout->addWidget(new CValueControl("ShowTpms", "显示:胎压监测", "0:不显示,1:显示", "../assets/offroad/icon_shell.png", 0, 1, 1));
+  toggleLayout->addWidget(new CValueControl("ShowSteerMode", "显示:方向盘显示模式", "0:黑色,1:彩色,2:不显示", "../assets/offroad/icon_shell.png", 0, 2, 1));
+  toggleLayout->addWidget(new CValueControl("ShowDeviceState", "显示:设备状态", "0:不显示,1:显示", "../assets/offroad/icon_shell.png", 0, 1, 1));
+  toggleLayout->addWidget(new CValueControl("ShowConnInfo", "显示:NDA连接", "0:不显示,1:显示", "../assets/offroad/icon_shell.png", 0, 1, 1));
+  toggleLayout->addWidget(new CValueControl("ShowLaneInfo", "显示:车道信息", "-1:不显示, 0:路径, 1:路径+车道, 2:路径+车道+路沿", "../assets/offroad/icon_shell.png", -1, 2, 1));
+  toggleLayout->addWidget(new CValueControl("ShowBlindSpot", "显示:盲点信息", "0:不显示,1:显示", "../assets/offroad/icon_shell.png", 0, 1, 1));
+  toggleLayout->addWidget(new CValueControl("ShowGapInfo", "显示:车距信息", "0:不显示,1:显示", "../assets/offroad/icon_shell.png", -1, 1, 1));
+  toggleLayout->addWidget(new CValueControl("ShowDmInfo", "显示:DM信息", "0:不显示,1:显示,-1:禁用(需重启)", "../assets/offroad/icon_shell.png", -1, 1, 1));
+  toggleLayout->addWidget(new CValueControl("ShowRadarInfo", "显示:雷达信息", "0:不显示,1:显示,2:相对位置,3:停止的车辆", "../assets/offroad/icon_shell.png", 0, 3, 1));
+  toggleLayout->addWidget(new CValueControl("ShowPlotMode", "显示:调试图表", "", "../assets/offroad/icon_shell.png", 0, 5, 1));
+  
   toggleLayout->addWidget(horizontal_line());
-  toggleLayout->addWidget(new CValueControl("ShowZOffset", "DISP:Path Height adjust(170)", "(+) Down, (-) Up", "../assets/offroad/icon_shell.png", -300, 300, 10));
-  toggleLayout->addWidget(new CValueControl("ShowPathModeCruiseOff", "DISP: Path Mode: Cruise OFFF", "0:Normal,1,2:Rec,3,4:^^,5,6:Rec,7,8:^^,9,10,11,12:Smooth^^", "../assets/offroad/icon_shell.png", 0, 15, 1));
-  toggleLayout->addWidget(new CValueControl("ShowPathColorCruiseOff", "DISP: Path Color: Cruise OFF", "(+10:Stroke)0:Red,1:Orange,2:Yellow,3:Green,4:Blue,5:Indigo,6:Violet,7:Brown,8:White,9:Black", "../assets/offroad/icon_shell.png", 0, 19, 1));
-  toggleLayout->addWidget(new CValueControl("ShowPathMode", "DISP:Path Mode: Laneless", "0:Normal,1,2:Rec,3,4:^^,5,6:Rec,7,8:^^,9,10,11,12:Smooth^^", "../assets/offroad/icon_shell.png", 0, 15, 1));
-  toggleLayout->addWidget(new CValueControl("ShowPathColor", "DISP:Path Color: Laneless", "(+10:Stroke)0:Red,1:Orange,2:Yellow,3:Green,4:Blue,5:Indigo,6:Violet,7:Brown,8:White,9:Black", "../assets/offroad/icon_shell.png", 0, 19, 1));
-  toggleLayout->addWidget(new CValueControl("ShowPathModeLane", "DISP:Path Mode: LaneMode", "0:Normal,1,2:Rec,3,4:^^,5,6:Rec,7,8:^^,9,10,11,12:Smooth^^", "../assets/offroad/icon_shell.png", 0, 15, 1));
-  toggleLayout->addWidget(new CValueControl("ShowPathColorLane", "DISP:Path Color: LaneMode", "(+10:Stroke)0:Red,1:Orange,2:Yellow,3:Green,4:Blue,5:Indigo,6:Violet,7:Brown,8:White,9:Black", "../assets/offroad/icon_shell.png", 0, 19, 1));
-  toggleLayout->addWidget(new CValueControl("ShowPathWidth", "DISP:Path Width ratio(100%)", "", "../assets/offroad/icon_shell.png", 10, 200, 10));
-
+  toggleLayout->addWidget(new CValueControl("ShowZOffset", "显示:路径高度调整(170)", "(+)降低, (-)升高", "../assets/offroad/icon_shell.png", -300, 300, 10));
+  toggleLayout->addWidget(new CValueControl("ShowPathModeCruiseOff", "显示:路径模式:巡航关闭", "0:正常,1,2:记录,3,4:^^,5,6:记录,7,8:^^,9,10,11,12:平滑^^", "../assets/offroad/icon_shell.png", 0, 15, 1));
+  toggleLayout->addWidget(new CValueControl("ShowPathColorCruiseOff", "显示:路径颜色:巡航关闭", "(+10:描边)0:红色,1:橙色,2:黄色,3:绿色,4:蓝色,5:靛蓝,6:紫色,7:棕色,8:白色,9:黑色", "../assets/offroad/icon_shell.png", 0, 19, 1));
+  toggleLayout->addWidget(new CValueControl("ShowPathMode", "显示:路径模式:无车道线", "0:正常,1,2:记录,3,4:^^,5,6:记录,7,8:^^,9,10,11,12:平滑^^", "../assets/offroad/icon_shell.png", 0, 15, 1));
+  toggleLayout->addWidget(new CValueControl("ShowPathColor", "显示:路径颜色:无车道线", "(+10:描边)0:红色,1:橙色,2:黄色,3:绿色,4:蓝色,5:靛蓝,6:紫色,7:棕色,8:白色,9:黑色", "../assets/offroad/icon_shell.png", 0, 19, 1));
+  toggleLayout->addWidget(new CValueControl("ShowPathModeLane", "显示:路径模式:车道模式", "0:正常,1,2:记录,3,4:^^,5,6:记录,7,8:^^,9,10,11,12:平滑^^", "../assets/offroad/icon_shell.png", 0, 15, 1));
+  toggleLayout->addWidget(new CValueControl("ShowPathColorLane", "显示:路径颜色:车道模式", "(+10:描边)0:红色,1:橙色,2:黄色,3:绿色,4:蓝色,5:靛蓝,6:紫色,7:棕色,8:白色,9:黑色", "../assets/offroad/icon_shell.png", 0, 19, 1));
+  toggleLayout->addWidget(new CValueControl("ShowPathWidth", "显示:路径宽度比例(100%)", "", "../assets/offroad/icon_shell.png", 10, 200, 10));
 }
 
 TuningPanel::TuningPanel(QWidget* parent) : QWidget(parent) {
@@ -741,62 +743,72 @@ TuningPanel::TuningPanel(QWidget* parent) : QWidget(parent) {
 
     vlayout->addWidget(scroller, 1);
 
-    // 튜닝
-    toggleLayout->addWidget(new CValueControl("StopDistance", "StopDistance(600cm)", "선행차와 정지하는 거리를 입력합니다.", "../assets/offroad/icon_road.png", 200, 1000, 50));
-    toggleLayout->addWidget(new CValueControl("TrafficStopDistanceAdjust", "TrafficStop Adjust(200cm)", "+값으로 하면 정지선에 다가갑니다.", "../assets/offroad/icon_road.png", -1000, 1000, 10));
+    // 调试
+    toggleLayout->addWidget(new CValueControl("StopDistance", "停车距离(600厘米)", "设置与前车停止时的距离", "../assets/offroad/icon_road.png", 200, 1000, 50));
+    toggleLayout->addWidget(new CValueControl("TrafficStopDistanceAdjust", "红绿灯停车位置调整(200厘米)", "+值靠近停止线，-值远离停止线", "../assets/offroad/icon_road.png", -1000, 1000, 10));
+    
     toggleLayout->addWidget(horizontal_line());    
-    toggleLayout->addWidget(new CValueControl("LiveSteerRatioApply", "LAT: LiveSteerRatioApply(100)", "오버스티어가 발생하면 줄입니다.", "../assets/offroad/icon_road.png", 50, 110, 1));
-    toggleLayout->addWidget(new CValueControl("SteeringRateCost", "LAT: SteeringRateCost(700)", "", "../assets/offroad/icon_road.png", 0, 2000, 10));
-    toggleLayout->addWidget(new CValueControl("PathCostApply", "LAT: PathCostApply(100)", "", "../assets/offroad/icon_road.png", 0, 200, 5));
-    toggleLayout->addWidget(new CValueControl("LateralAccelCost", "LAT: LateralAccelCost(0)", "", "../assets/offroad/icon_road.png", 0, 300, 1));
-    toggleLayout->addWidget(new CValueControl("LateralMotionCost", "LAT: LateralMotionCost(11)", "", "../assets/offroad/icon_road.png", 0, 50, 1));
-    toggleLayout->addWidget(new CValueControl("LateralJerkCost", "LAT: LateralJerkCost(4)", "", "../assets/offroad/icon_road.png", 0, 50, 1));
+    toggleLayout->addWidget(new CValueControl("LiveSteerRatioApply", "横向控制: 实时转向比例(100)", "出现过度转向时请降低此值", "../assets/offroad/icon_road.png", 50, 110, 1));
+    toggleLayout->addWidget(new CValueControl("SteeringRateCost", "横向控制: 转向速率成本(700)", "", "../assets/offroad/icon_road.png", 0, 2000, 10));
+    toggleLayout->addWidget(new CValueControl("PathCostApply", "横向控制: 路径成本(100)", "", "../assets/offroad/icon_road.png", 0, 200, 5));
+    toggleLayout->addWidget(new CValueControl("LateralAccelCost", "横向控制: 横向加速度成本(0)", "", "../assets/offroad/icon_road.png", 0, 300, 1));
+    toggleLayout->addWidget(new CValueControl("LateralMotionCost", "横向控制: 横向运动成本(11)", "", "../assets/offroad/icon_road.png", 0, 50, 1));
+    toggleLayout->addWidget(new CValueControl("LateralJerkCost", "横向控制: 横向抖动成本(4)", "", "../assets/offroad/icon_road.png", 0, 50, 1));
+
+    
     toggleLayout->addWidget(horizontal_line());
-    toggleLayout->addWidget(new CValueControl("LateralTorqueCustom", "LAT: TorqueCustom(0)", "", "../assets/offroad/icon_road.png", 0, 2, 1));
-    toggleLayout->addWidget(new CValueControl("LateralTorqueAccelFactor", "LAT: TorqueAccelFactor(2500)", "", "../assets/offroad/icon_road.png", 1000, 4000, 10));
-    toggleLayout->addWidget(new CValueControl("LateralTorqueFriction", "LAT: TorqueFriction(100)", "", "../assets/offroad/icon_road.png", 0, 1000, 10));
+    toggleLayout->addWidget(new CValueControl("LateralTorqueCustom", "横向控制: 转向力矩自定义(0)", "", "../assets/offroad/icon_road.png", 0, 2, 1));
+    toggleLayout->addWidget(new CValueControl("LateralTorqueAccelFactor", "横向控制: 转向力矩加速因子(2500)", "", "../assets/offroad/icon_road.png", 1000, 4000, 10));
+    toggleLayout->addWidget(new CValueControl("LateralTorqueFriction", "横向控制: 转向力矩摩擦力(100)", "", "../assets/offroad/icon_road.png", 0, 1000, 10));
+    
     toggleLayout->addWidget(horizontal_line());
-    toggleLayout->addWidget(new CValueControl("SteerActuatorDelay", "LAT:SteerActuatorDelay(30)", "표준", "../assets/offroad/icon_road.png", 0, 100, 1));
-    toggleLayout->addWidget(new CValueControl("SteerDeltaUp", "LAT: SteerDeltaUp(3)", "", "../assets/offroad/icon_road.png", 1, 20, 1));
-    toggleLayout->addWidget(new CValueControl("SteerDeltaDown", "LAT: SteerDeltaDown(7)", "", "../assets/offroad/icon_road.png", 1, 20, 1));
-    toggleLayout->addWidget(new CValueControl("SteerRatioApply", "LAT: SteerRatio적용(0x0.1)", "0:사용안함", "../assets/offroad/icon_road.png", 0, 300, 2));
-    toggleLayout->addWidget(horizontal_line());
-    toggleLayout->addWidget(new CValueControl("JerkStartLimit", "LONG: JERK START(10)x0.1", "Starting Jerk.", "../assets/offroad/icon_road.png", 1, 50, 1));
-    toggleLayout->addWidget(new CValueControl("LongitudinalTuningKpV", "LONG: P Gain(100)", "(시험용) ", "../assets/offroad/icon_road.png", 50, 150, 1));
-    toggleLayout->addWidget(new CValueControl("LongitudinalTuningKiV", "LONG: I Gain(200)", "(시험용) ", "../assets/offroad/icon_road.png", 0, 2000, 5));
-    toggleLayout->addWidget(new CValueControl("LongitudinalTuningKf", "LONG: FF Gain(200)", "(시험용) ", "../assets/offroad/icon_road.png", 0, 200, 1));
-    toggleLayout->addWidget(new CValueControl("StartAccelApply", "LONG: StartingAccel 2.0x(0%)", "정지->출발시 가속도의 가속율을 지정합니다 0: 사용안함.", "../assets/offroad/icon_road.png", 0, 100, 10));
-    toggleLayout->addWidget(new CValueControl("StopAccelApply", "LONG: StoppingAccel -2.0x(30%)", "정지유지시 브레이크압을 조정합니다. 0: 사용안함. ", "../assets/offroad/icon_road.png", 0, 100, 10));
-    toggleLayout->addWidget(horizontal_line());
-    toggleLayout->addWidget(new ParamControl("ApplyLongDynamicCost", "GAP: Dynamic Control(0)", "전방차량의 간격을 최대한 유지하도록 응답속도가 빨라집니다.", "../assets/offroad/icon_road.png", this));
-    toggleLayout->addWidget(new CValueControl("TFollowSpeedRatio", "GAP: Dynamic Gap adjust (110%)", "Dynamic Gap adjust based on speed", "../assets/offroad/icon_road.png", 100, 300, 5));
-    toggleLayout->addWidget(new CValueControl("TFollowGap1", "GAP1: Apply TFollow (110)x0.01s", "선행차와의 간격1단계, 속도x시간", "../assets/offroad/icon_road.png", 90, 300, 5));
-    toggleLayout->addWidget(new CValueControl("TFollowGap1", "GAP2: Apply TFollow (120)x0.01s", "선행차와의 간격2단계, 속도x시간", "../assets/offroad/icon_road.png", 90, 300, 5));
-    toggleLayout->addWidget(new CValueControl("TFollowGap1", "GAP3: Apply TFollow (160)x0.01s", "선행차와의 간격3단계, 속도x시간", "../assets/offroad/icon_road.png", 90, 300, 5));
-    toggleLayout->addWidget(new CValueControl("TFollowGap1", "GAP4: Apply TFollow (120)x0.01s", "선행차와의 간격4단계, 속도x시간", "../assets/offroad/icon_road.png", 90, 300, 5));
+    toggleLayout->addWidget(new CValueControl("SteerActuatorDelay", "横向控制: 转向执行器延迟(30)", "标准", "../assets/offroad/icon_road.png", 0, 100, 1));
+    toggleLayout->addWidget(new CValueControl("SteerDeltaUp", "横向控制: 转向增量上限(3)", "", "../assets/offroad/icon_road.png", 1, 20, 1));
+    toggleLayout->addWidget(new CValueControl("SteerDeltaDown", "横向控制: 转向增量下限(7)", "", "../assets/offroad/icon_road.png", 1, 20, 1));
+    toggleLayout->addWidget(new CValueControl("SteerRatioApply", "横向控制: 转向比例应用(0x0.1)", "0:不使用", "../assets/offroad/icon_road.png", 0, 300, 2));
+
 
     toggleLayout->addWidget(horizontal_line());
-    toggleLayout->addWidget(new CValueControl("TrafficStopMode", "STOPPING: Traffice Stop Mode (1)", "0:사용안함,1:사용함,2:APilot모드", "../assets/offroad/icon_road.png", 0, 2, 1));
-    toggleLayout->addWidget(new CValueControl("TrafficStopAccel", "STOPPING: DECEL. rate (80%)", "신호를 만나면 서서히 감속하여 정지합니다.", "../assets/offroad/icon_road.png", 10, 120, 10));
-    toggleLayout->addWidget(new CValueControl("ApplyModelDistOrder", "STOPPING: DECEL. model (30)", "숫자가적을수록 미리감속하고 서서히 정지합니다.", "../assets/offroad/icon_road.png", 1, 32, 1));
-    toggleLayout->addWidget(new CValueControl("TrafficStopAdjustRatio", "STOPPING: Stop line adjust ratio (90)", "for Test", "../assets/offroad/icon_road.png", 0, 200, 1));
+    toggleLayout->addWidget(new CValueControl("JerkStartLimit", "纵向控制: 起步抖动限制(10)x0.1", "起步时的抖动控制", "../assets/offroad/icon_road.png", 1, 50, 1));
+    toggleLayout->addWidget(new CValueControl("LongitudinalTuningKpV", "纵向控制: P增益(100)", "(测试用)", "../assets/offroad/icon_road.png", 50, 150, 1));
+    toggleLayout->addWidget(new CValueControl("LongitudinalTuningKiV", "纵向控制: I增益(200)", "(测试用)", "../assets/offroad/icon_road.png", 0, 2000, 5));
+    toggleLayout->addWidget(new CValueControl("LongitudinalTuningKf", "纵向控制: 前馈增益(200)", "(测试用)", "../assets/offroad/icon_road.png", 0, 200, 1));
+    toggleLayout->addWidget(new CValueControl("StartAccelApply", "纵向控制: 起步加速度 2.0x(0%)", "设置从停止到起步时的加速率 0:不使用", "../assets/offroad/icon_road.png", 0, 100, 10));
+    toggleLayout->addWidget(new CValueControl("StopAccelApply", "纵向控制: 停车减速度 -2.0x(30%)", "调整停车时的制动压力 0:不使用", "../assets/offroad/icon_road.png", 0, 100, 10));
+    
     toggleLayout->addWidget(horizontal_line());
-    toggleLayout->addWidget(new CValueControl("CruiseMaxVals1", "ACCEL:0km/h(160)", "속도별 가속도를 지정합니다.(x0.01m/s^2)", "../assets/offroad/icon_road.png", 1, 250, 5));
-    toggleLayout->addWidget(new CValueControl("CruiseMaxVals2", "ACCEL:40km/h(120)", "속도별 가속도를 지정합니다.(x0.01m/s^2)", "../assets/offroad/icon_road.png", 1, 250, 5));
-    toggleLayout->addWidget(new CValueControl("CruiseMaxVals3", "ACCEL:60km/h(100)", "속도별 가속도를 지정합니다.(x0.01m/s^2)", "../assets/offroad/icon_road.png", 1, 250, 5));
-    toggleLayout->addWidget(new CValueControl("CruiseMaxVals4", "ACCEL:80km/h(80)", "속도별 가속도를 지정합니다.(x0.01m/s^2)", "../assets/offroad/icon_road.png", 1, 250, 5));
-    toggleLayout->addWidget(new CValueControl("CruiseMaxVals5", "ACCEL:110km/h(70)", "속도별 가속도를 지정합니다.(x0.01m/s^2)", "../assets/offroad/icon_road.png", 1, 250, 5));
-    toggleLayout->addWidget(new CValueControl("CruiseMaxVals6", "ACCEL:140km/h(60)", "속도별 가속도를 지정합니다.(x0.01m/s^2)", "../assets/offroad/icon_road.png", 1, 250, 5));
-    toggleLayout->addWidget(horizontal_line());
-    toggleLayout->addWidget(new CValueControl("AutoCurveSpeedCtrlUse", "TURN: Auto Control(1)", "곡선도로를 만나면 속도를 줄여줍니다. 0:사용안함,1:도로설계기준", "../assets/offroad/icon_road.png", 0, 3, 1));
-    toggleLayout->addWidget(new CValueControl("AutoCurveSpeedFactor", "TURN: Auto Control ratio(100%)", "커브속도조절(커브속도 조절 3일때 170)", "../assets/offroad/icon_road.png", 50, 300, 1));
-    toggleLayout->addWidget(new CValueControl("AutoCurveSpeedFactorIn", "TURN: Auto Control ratio In(10%)", "커브속도조절진입", "../assets/offroad/icon_road.png", 0, 300, 1));
-    toggleLayout->addWidget(new CValueControl("AutoTurnControl", "NOO Helper(0)", "0:없음,1:외부네비 작동, 2:자동차로변경, 3:자동속도제어", "../assets/offroad/icon_road.png", 0, 3, 1));
-    toggleLayout->addWidget(new CValueControl("AutoTurnControlSpeedLaneChange", "NOO Helper LaneChange Speed (60)", "0:없음,차로변경속도", "../assets/offroad/icon_road.png", 0, 100, 10));
-    toggleLayout->addWidget(new CValueControl("AutoTurnControlSpeedTurn", "NOO Helper Turn Speed (20)", "0:없음, 턴속도", "../assets/offroad/icon_road.png", 0, 100, 5));
-    toggleLayout->addWidget(new CValueControl("AutoTurnControlTurnEnd", "NOO Helper Turn CtrlDistTime (3)", "속도*거리", "../assets/offroad/icon_road.png", 0, 30, 1));
-    toggleLayout->addWidget(new CValueControl("AutoLaneChangeSpeed", "LANE CHANGE: Speed (30)", "해당속도 이상에서만 자동차선변경", "../assets/offroad/icon_road.png", 5, 60, 5));
+    toggleLayout->addWidget(new ParamControl("ApplyLongDynamicCost", "车距: 动态控制(0)", "加快响应速度以最大程度保持与前车的距离", "../assets/offroad/icon_road.png", this));
+    toggleLayout->addWidget(new CValueControl("TFollowSpeedRatio", "车距: 动态车距调整(110%)", "基于速度的动态车距调整", "../assets/offroad/icon_road.png", 100, 300, 5));
+    toggleLayout->addWidget(new CValueControl("TFollowGap1", "车距1: 跟车时距(110)x0.01秒", "与前车的第1级跟车距离, 速度x时间", "../assets/offroad/icon_road.png", 90, 300, 5));
+    toggleLayout->addWidget(new CValueControl("TFollowGap1", "车距2: 跟车时距(120)x0.01秒", "与前车的第2级跟车距离, 速度x时间", "../assets/offroad/icon_road.png", 90, 300, 5));
+    toggleLayout->addWidget(new CValueControl("TFollowGap1", "车距3: 跟车时距(160)x0.01秒", "与前车的第3级跟车距离, 速度x时间", "../assets/offroad/icon_road.png", 90, 300, 5));
+    toggleLayout->addWidget(new CValueControl("TFollowGap1", "车距4: 跟车时距(120)x0.01秒", "与前车的第4级跟车距离, 速度x时间", "../assets/offroad/icon_road.png", 90, 300, 5));
 
+
+    toggleLayout->addWidget(horizontal_line());
+    toggleLayout->addWidget(new CValueControl("TrafficStopMode", "停车: 交通灯停车模式(1)", "0:不使用,1:使用,2:APilot模式", "../assets/offroad/icon_road.png", 0, 2, 1));
+    toggleLayout->addWidget(new CValueControl("TrafficStopAccel", "停车: 减速率(80%)", "遇到信号灯时逐渐减速至停止", "../assets/offroad/icon_road.png", 10, 120, 10));
+    toggleLayout->addWidget(new CValueControl("ApplyModelDistOrder", "停车: 减速模型(30)", "数值越小越早开始减速并缓慢停止", "../assets/offroad/icon_road.png", 1, 32, 1));
+    toggleLayout->addWidget(new CValueControl("TrafficStopAdjustRatio", "停车: 停止线调整比例(90)", "测试用", "../assets/offroad/icon_road.png", 0, 200, 1));
+    
+    toggleLayout->addWidget(horizontal_line());
+    toggleLayout->addWidget(new CValueControl("CruiseMaxVals1", "加速度:0km/h(160)", "设置不同速度下的加速度(x0.01m/s^2)", "../assets/offroad/icon_road.png", 1, 250, 5));
+    toggleLayout->addWidget(new CValueControl("CruiseMaxVals2", "加速度:40km/h(120)", "设置不同速度下的加速度(x0.01m/s^2)", "../assets/offroad/icon_road.png", 1, 250, 5));
+    toggleLayout->addWidget(new CValueControl("CruiseMaxVals3", "加速度:60km/h(100)", "设置不同速度下的加速度(x0.01m/s^2)", "../assets/offroad/icon_road.png", 1, 250, 5));
+    toggleLayout->addWidget(new CValueControl("CruiseMaxVals4", "加速度:80km/h(80)", "设置不同速度下的加速度(x0.01m/s^2)", "../assets/offroad/icon_road.png", 1, 250, 5));
+    toggleLayout->addWidget(new CValueControl("CruiseMaxVals5", "加速度:110km/h(70)", "设置不同速度下的加速度(x0.01m/s^2)", "../assets/offroad/icon_road.png", 1, 250, 5));
+    toggleLayout->addWidget(new CValueControl("CruiseMaxVals6", "加速度:140km/h(60)", "设置不同速度下的加速度(x0.01m/s^2)", "../assets/offroad/icon_road.png", 1, 250, 5));
+
+
+    toggleLayout->addWidget(horizontal_line());
+    toggleLayout->addWidget(new CValueControl("AutoCurveSpeedCtrlUse", "转向: 自动控制(1)", "遇到弯道时会降低速度 0:不使用,1:按道路设计标准", "../assets/offroad/icon_road.png", 0, 3, 1));
+    toggleLayout->addWidget(new CValueControl("AutoCurveSpeedFactor", "转向: 自动控制比例(100%)", "弯道速度调节(弯道速度调节为3时为170)", "../assets/offroad/icon_road.png", 50, 300, 1));
+    toggleLayout->addWidget(new CValueControl("AutoCurveSpeedFactorIn", "转向: 进入弯道时控制比例(10%)", "进入弯道时的速度调节", "../assets/offroad/icon_road.png", 0, 300, 1));
+    toggleLayout->addWidget(new CValueControl("AutoTurnControl", "导航辅助(0)", "0:不使用,1:外部导航启用,2:自动变道,3:自动速度控制", "../assets/offroad/icon_road.png", 0, 3, 1));
+    toggleLayout->addWidget(new CValueControl("AutoTurnControlSpeedLaneChange", "导航辅助变道速度(60)", "0:不使用,变道速度", "../assets/offroad/icon_road.png", 0, 100, 10));
+    toggleLayout->addWidget(new CValueControl("AutoTurnControlSpeedTurn", "导航辅助转弯速度(20)", "0:不使用,转弯速度", "../assets/offroad/icon_road.png", 0, 100, 5));
+    toggleLayout->addWidget(new CValueControl("AutoTurnControlTurnEnd", "导航辅助转弯控制时距(3)", "速度x距离", "../assets/offroad/icon_road.png", 0, 30, 1));
+    toggleLayout->addWidget(new CValueControl("AutoLaneChangeSpeed", "变道: 速度(30)", "仅在高于此速度时自动变道", "../assets/offroad/icon_road.png", 5, 60, 5));
 }
 CruisePanel::CruisePanel(QWidget* parent) : QWidget(parent) {
 
@@ -817,30 +829,29 @@ CruisePanel::CruisePanel(QWidget* parent) : QWidget(parent) {
 
     vlayout->addWidget(scroller, 1);
 
-    // 크루즈
-    toggleLayout->addWidget(new CValueControl("CruiseControlMode", "CRUISE: Eco control(4km/h)", "Temporarily increasing the set speed to improve fuel efficiency.", "../assets/offroad/icon_road.png", 0, 10, 1));
-    toggleLayout->addWidget(new CValueControl("CruiseOnDist", "CRUISE: Auto ON distance(0cm)", "When GAS/Brake is OFF, Cruise ON when the lead car gets closer or warning (- value).", "../assets/offroad/icon_road.png", -500, 500, 50));
-    toggleLayout->addWidget(new CValueControl("AutoSyncCruiseSpeedMax", "CRUISE: Auto sync speed limit (120km/h)", "Driving speed exceeds target during acceleration, sync. target speed.", "../assets/offroad/icon_road.png", 0, 200, 10));
-    toggleLayout->addWidget(new CValueControl("AutoSpeedUptoRoadSpeedLimit", "CRUISE: Auto speed up (100%)", "Auto speed up based on the lead car upto RoadSpeedLimit.", "../assets/offroad/icon_road.png", 0, 200, 10));
-    toggleLayout->addWidget(new CValueControl("AutoSpeedAdjustWithLeadCar", "CRUISE: Auto speed set to lead Car(+0)", "useless, 선행차량의 속도에 옵셋속도를 더한 속도를 설정합니다.", "../assets/offroad/icon_road.png", 0, 100, 5));
-    toggleLayout->addWidget(new CValueControl("InitMyDrivingMode", "DRIVEMODE: On boot(3)", "1:ECO,2:SAFE,3:NORMAL,4:HIGH(non E2E mode,5:AUTO)", "../assets/offroad/icon_road.png", 1, 5, 1));
-    toggleLayout->addWidget(new CValueControl("MyEcoModeFactor", "DRIVEMODE: ECO Accel ratio(80%)", "Acceleartion ratio in ECO mode", "../assets/offroad/icon_road.png", 10, 95, 5));
-    toggleLayout->addWidget(new CValueControl("MySafeModeFactor", "DRIVEMODE: SAFE ratio(80%)", "Accel/StopDistance/DecelRatio/Gap control ratio", "../assets/offroad/icon_road.png", 10, 90, 10));
-    toggleLayout->addWidget(new CValueControl("CruiseButtonMode", "Button: Cruise Speed Mode", "0:Normal,1:User1, 2:User2, 3:User3, 4:User4", "../assets/offroad/icon_road.png", 0, 4, 1));
-    toggleLayout->addWidget(new CValueControl("CruiseSpeedUnit", "Button: Cruise Speed Unit", "", "../assets/offroad/icon_road.png", 1, 20, 1));
-    toggleLayout->addWidget(new CValueControl("CruiseSpeedMin", "Cruise Speed: Lower limit(10)", "Cruise control MIN speed", "../assets/offroad/icon_road.png", 5, 50, 1));
+    // 巡航
+    toggleLayout->addWidget(new CValueControl("CruiseControlMode", "巡航: 节能控制(4km/h)", "临时提高设定速度以提高燃油效率", "../assets/offroad/icon_road.png", 0, 10, 1));
+    toggleLayout->addWidget(new CValueControl("CruiseOnDist", "巡航: 自动开启距离(0cm)", "当松开油门/刹车时，如果前车距离接近或有警告时自动开启巡航(-值)", "../assets/offroad/icon_road.png", -500, 500, 50));
+    toggleLayout->addWidget(new CValueControl("AutoSyncCruiseSpeedMax", "巡航: 自动同步限速(120km/h)", "加速时如果行驶速度超过目标速度，则同步目标速度", "../assets/offroad/icon_road.png", 0, 200, 10));
+    toggleLayout->addWidget(new CValueControl("AutoSpeedUptoRoadSpeedLimit", "巡航: 自动加速(100%)", "根据前车速度自动加速至道路限速", "../assets/offroad/icon_road.png", 0, 200, 10));
+    toggleLayout->addWidget(new CValueControl("AutoSpeedAdjustWithLeadCar", "巡航: 自动跟随前车速度(+0)", "无效, 将速度设置为前车速度加上偏移值", "../assets/offroad/icon_road.png", 0, 100, 5));
+    toggleLayout->addWidget(new CValueControl("InitMyDrivingMode", "驾驶模式: 开机默认(3)", "1:节能,2:安全,3:普通,4:运动(非E2E模式),5:自动", "../assets/offroad/icon_road.png", 1, 5, 1));
+    toggleLayout->addWidget(new CValueControl("MyEcoModeFactor", "驾驶模式: 节能模式加速比例(80%)", "节能模式下的加速比例", "../assets/offroad/icon_road.png", 10, 95, 5));
+    toggleLayout->addWidget(new CValueControl("MySafeModeFactor", "驾驶模式: 安全模式比例(80%)", "加速/停车距离/减速比例/车距控制比例", "../assets/offroad/icon_road.png", 10, 90, 10));
+    toggleLayout->addWidget(new CValueControl("CruiseButtonMode", "按钮: 巡航速度模式", "0:普通,1:用户1,2:用户2,3:用户3,4:用户4", "../assets/offroad/icon_road.png", 0, 4, 1));
+    toggleLayout->addWidget(new CValueControl("CruiseSpeedUnit", "按钮: 巡航速度单位", "", "../assets/offroad/icon_road.png", 1, 20, 1));
+    toggleLayout->addWidget(new CValueControl("CruiseSpeedMin", "巡航速度: 最低限制(10)", "巡航控制最低速度", "../assets/offroad/icon_road.png", 5, 50, 1));
     toggleLayout->addWidget(horizontal_line());
-    toggleLayout->addWidget(new CValueControl("AutoResumeFromGas", "GAS CRUISE ON: Use", "Auto Cruise on when GAS pedal released, 60% Gas Cruise On automatically", "../assets/offroad/icon_road.png", 0, 2, 1));
-    toggleLayout->addWidget(new CValueControl("AutoResumeFromGasSpeed", "GAS CRUISE ON: Speed(30)", "Driving speed exceeds the set value, Cruise ON", "../assets/offroad/icon_road.png", 20, 140, 5));
-    toggleLayout->addWidget(new CValueControl("AutoResumeFromGasSpeedMode", "GAS CRUISE ON: Set Speed option(0)", "0:Current Speed, 1:Prev. speed, 2: Lead car speed, 3: 60M이상상직진시 이전속도", "../assets/offroad/icon_road.png", 0, 3, 1));
-    toggleLayout->addWidget(new CValueControl("AutoCancelFromGasMode", "GAS CRUISE OFF: Mode", "Cruise OFF below speed(GAS CRUISE ON: speed). 1:Always, 2:No lear car", "../assets/offroad/icon_road.png", 0, 140, 1));
+    toggleLayout->addWidget(new CValueControl("AutoResumeFromGas", "油门巡航开启: 使用", "松开油门踏板时自动开启巡航，60%油门时自动开启", "../assets/offroad/icon_road.png", 0, 2, 1));
+    toggleLayout->addWidget(new CValueControl("AutoResumeFromGasSpeed", "油门巡航开启: 速度(30)", "行驶速度超过设定值时开启巡航", "../assets/offroad/icon_road.png", 20, 140, 5));
+    toggleLayout->addWidget(new CValueControl("AutoResumeFromGasSpeedMode", "油门巡航开启: 设定速度选项(0)", "0:当前速度,1:之前速度,2:前车速度,3:直行超过60米时使用之前速度", "../assets/offroad/icon_road.png", 0, 3, 1));
+    toggleLayout->addWidget(new CValueControl("AutoCancelFromGasMode", "油门巡航关闭: 模式", "速度低于油门巡航开启速度时关闭巡航 1:始终,2:无前车时", "../assets/offroad/icon_road.png", 0, 140, 1));
     toggleLayout->addWidget(horizontal_line());
-    toggleLayout->addWidget(new ParamControl("AutoResumeFromBrakeRelease", "BRAKE CRUISE ON: Use", "Auto Cruise On when Brake released", "../assets/offroad/icon_road.png", this));
-    toggleLayout->addWidget(new CValueControl("AutoResumeFromBrakeReleaseDist", "BRAKE CRUISE ON: Moving, LeadCar(20)", "on moving, lead car is greater than the set dist", "../assets/offroad/icon_road.png", 0, 80, 5));
-    toggleLayout->addWidget(new ParamControl("AutoResumeFromBrakeReleaseLeadCar", "BRAKE CRUISE ON: Stopping, LeadCar", "on stopping, lead car within 10meters", "../assets/offroad/icon_road.png", this));
-    toggleLayout->addWidget(new CValueControl("AutoResumeFromBrakeCarSpeed", "BRAKE CRUISE ON: Moving, Speed(40)", "on moving, my car is greater then the set dist(no lead car)", "../assets/offroad/icon_road.png", 0, 80, 5));
-    toggleLayout->addWidget(new ParamControl("AutoResumeFromBrakeReleaseTrafficSign", "BRAKE CRUISE ON: Moving, Traffic signal", "on moving, if traffic signal detected", "../assets/offroad/icon_road.png", this));
-
+    toggleLayout->addWidget(new ParamControl("AutoResumeFromBrakeRelease", "刹车巡航开启: 使用", "松开刹车时自动开启巡航", "../assets/offroad/icon_road.png", this));
+    toggleLayout->addWidget(new CValueControl("AutoResumeFromBrakeReleaseDist", "刹车巡航开启: 行驶中前车距离(20)", "行驶中，当与前车距离大于设定值时", "../assets/offroad/icon_road.png", 0, 80, 5));
+    toggleLayout->addWidget(new ParamControl("AutoResumeFromBrakeReleaseLeadCar", "刹车巡航开启: 停车时前车", "停车时，前车在10米范围内", "../assets/offroad/icon_road.png", this));
+    toggleLayout->addWidget(new CValueControl("AutoResumeFromBrakeCarSpeed", "刹车巡航开启: 行驶中速度(40)", "行驶中，当本车速度大于设定值时(无前车)", "../assets/offroad/icon_road.png", 0, 80, 5));
+    toggleLayout->addWidget(new ParamControl("AutoResumeFromBrakeReleaseTrafficSign", "刹车巡航开启: 行驶中交通信号", "行驶中，如果检测到交通信号", "../assets/offroad/icon_road.png", this));
 }
 
 // ajouatom
@@ -1000,7 +1011,7 @@ void CValueControl::refresh()
     btnplus.setText("＋");
 }
 
-GitHash::GitHash() : AbstractControl("커밋(로컬/리모트)", "", "") {
+GitHash::GitHash() : AbstractControl("提交(本地/远程)", "", "") {
 
     QString lhash = QString::fromStdString(Params().get("GitCommit").substr(0, 10));
     QString rhash = QString::fromStdString(Params().get("GitCommitRemote").substr(0, 10));
