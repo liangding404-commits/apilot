@@ -1,82 +1,82 @@
 231011 - APILOT
-* CANCEL버튼으로 롱컨 해제기능
-  * 한번더 누르면 인게이지해제
+* 使用取消按钮解除纵向控制功能
+  * 再次按下则解除介入控制
 
 231008 - APILOT
-* 설정고정
-  * Jerk dynamic control: 고정
-  * Longitudinal lower/upper bound: 0.5로 고정
-  * A_CHANGE_COST: 200
-  * LEAD_DANGER_FACTOR: 0.8
-  * Jer limit: 5.0 
-* Hotspot on boot기능 추가
+* 固定设置
+  * Jerk动态控制：固定
+  * 纵向上下限：固定为0.5
+  * A_CHANGE_COST：200
+  * LEAD_DANGER_FACTOR：0.8
+  * Jerk限制：5.0
+* 增加开机自动开启热点功能
 
 231002 - APILOT
-* Jerk dynamic control 2가지 방법시험중(HKG only)
-  * 0: COMMA Default 일정값적용
-  * 1: Jerk(long_mpc)값을 이용한  반영
-  * 2: Accel diff 를 이용한 jerk 반영
+* Jerk动态控制两种方法测试中(仅限现代起亚)
+  * 0：COMMA默认固定值应用
+  * 1：使用Jerk(long_mpc)值进行调整
+  * 2：使用加速度差值进行jerk调整
 
 230930 - APILOT
-* KONA전용 Jerk dynamic control 적용
+* 应用KONA专用Jerk动态控制
 
 230929 - APILOT
-* TR(Gap) control방식 변경
+* 修改TR(车距)控制方式
 
 230919 - APILOT
-* Dynamic Jerk control (HKG only)
-* VOO service (APM required)
+* 动态Jerk控制(仅限现代起亚)
+* VOO服务(需要APM)
 
 230801 - APILOT
-* APM(APilotMan)0.90: 포트변경, NDA와 구별하도록함.. 기존것은 접속안될수있음.
-  * 과속카메라작동방법: 3으로 하면 NDA 접속가능
+* APM(APilotMan)0.90：更改端口，与NDA区分..旧版可能无法连接
+  * 超速摄像头工作方式：设为3时可连接NDA
 
 230726 - APILOT
-* APilotMan 0.81 : 구간단속
+* APilotMan 0.81：区间测速
 
 230714 - APILOT
 ========================
-* NOO Helper - 0:None,1:Mappy,Waze, 2:시험
+* NOO助手 - 0:无,1:Mappy,Waze, 2:测试
 
 230711 - APILOT
 ========================
-* NOO Helper - 0:None,1:Openpilot,2:Mappy
-* HDA Speed limit
-* 일부 차량 가감속 불량해결(KONA_EV외)
-
+* NOO助手 - 0:无,1:Openpilot,2:Mappy
+* HDA速度限制
+* 解决部分车型加减速问题(除KONA_EV外)
 
 230528 - APILOT
 ========================
-* 크루즈버튼 속도단위설정
-* UI일부수정
+* 巡航按钮速度单位设置
+* 部分UI修改
 
 230525-1 - APILOT
 ========================
-* Torque AccelFactor, Friction수동설정 (조향튜닝)
-* StartAccel(가속초기속도) 적용시 : Jerk: 1
-* UI일부수정
-* 신호감지기능수정
+* Torque加速因子，摩擦力手动设置(转向调校)
+* 启用StartAccel(初始加速度)时：Jerk: 1
+* 部分UI修改
+* 信号检测功能修改
 
 230525 - APILOT
 ========================
-* 추월가속시 전방차량발견 거리 수정
-* 커브속도조절비율진입: 시험중..
-* 3분마다 liveTorqueData 저장
-* 신호인식 mix
+* 修改超车加速时发现前车的距离
+* 弯道速度调节比例进入：测试中..
+* 每3分钟保存liveTorqueData
+* 信号识别混合
 
 230522 - APILOT
 ========================
-* deviceState : 표시방식 변경
-* 추월가속시 전방차량발견하면 롱컨OFF
-* AlertEvent 표시방식 변경
+* deviceState：修改显示方式
+* 超车加速时发现前车则关闭纵向控制
+* 修改AlertEvent显示方式
 
 221216 - APILOT
 ========================
-* 안전주행모드(겨울철)
-* 각 모드별 가속기능 정리
-* 차간거리 1,2,3 오토단계
-* 순정 브레이크홀드 사용
-* 기타 UI수정
+* 安全驾驶模式(冬季)
+* 整理各模式加速功能
+* 车距1,2,3自动等级
+* 使用原厂刹车保持
+* 其他UI修改
+
 
 221210 - APILOT
 ========================
